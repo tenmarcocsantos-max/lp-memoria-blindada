@@ -46,5 +46,43 @@ fbq('track', 'PageView');
     <div class="guarantee"><strong>Garantia de 7 dias:</strong> Você tem 7 dias para pedir seu dinheiro de volta, sem perguntas, reembolso integral.</div>
     <p class="secure">🔒 Compra protegida pela Hotmart · 7 dias de garantia</p>
   </div>
+
+<!-- Rastreamento de funil (Meta Pixel) — página VSL -->
+<script>
+  (function () {
+    "use strict";
+    var CONTENT_NAME = "Memória Blindada em 21 Dias";
+    function track(name, params, standard) {
+      if (typeof window.fbq !== "function") return;
+      var p = { content_name: CONTENT_NAME };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+      try { window.fbq(standard ? "track" : "trackCustom", name, p); } catch (e) {}
+    }
+    track("ViewContent", { value: 47.00, currency: "BRL", content_type: "product" }, true);
+    var fired = {}, maxWatch = 0;
+    function once(key) { if (fired[key]) return false; fired[key] = true; return true; }
+    var video = document.querySelector("video");
+    if (video) {
+      video.addEventListener("play", function () { if (once("vslplay")) track("VSLPlay", { page: "vsl" }); });
+      video.addEventListener("timeupdate", function () {
+        if (!video.duration) return;
+        var wp = Math.round((video.currentTime / video.duration) * 100);
+        if (wp > maxWatch) maxWatch = wp;
+        [25,50,75,95].forEach(function (q) {
+          if (wp >= q && once("vslwatch"+q)) track("VSLWatch"+q, { watch_percent: q, page: "vsl" });
+        });
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".cta"), function (btn) {
+      btn.addEventListener("click", function () { track("CTAClick", { button_location: "vsl", button_text: btn.textContent.replace(/\s+/g, " ").trim() }); });
+    });
+    setTimeout(function () { track("TimeOnPage30s", { seconds: 30 }); }, 30000);
+    setTimeout(function () { track("TimeOnPage60s", { seconds: 60 }); }, 60000);
+    window.addEventListener("pagehide", function () {
+      if (!once("pagehide")) return;
+      track("PageHide", { page: "vsl", max_watch_percent: maxWatch });
+    });
+  })();
+</script>
 </body>
 </html>
