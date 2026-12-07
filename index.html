@@ -334,6 +334,11 @@
   .hero-visuals figcaption{
     font-size:12px;font-weight:700;color:#aebdd8;padding:8px 12px;letter-spacing:.02em;
   }
+
+  @media(max-width:640px){
+    .hero-visuals{grid-template-columns:1fr}
+    .hero-visuals img{min-height:0}
+  }
   .veja-dentro{
     display:inline-flex;align-items:center;gap:8px;margin-top:14px;
     color:#ffd9a3;font-weight:800;font-size:15px;text-decoration:none;
@@ -486,7 +491,7 @@ fbq('track', 'PageView');
           <figcaption>O programa completo — capa e plano de 21 dias</figcaption>
         </figure>
         <figure>
-          <img src="assets/estudante-10-minutos.webp" alt="Estudante praticando a rotina de 10 minutos do Memória Blindada em 21 Dias, com cronômetro e material de concurso" loading="eager">
+          <img src="assets/estudante-hero.webp" alt="Estudante praticando a rotina de 10 minutos do Memória Blindada em 21 Dias, com cronômetro e material de concurso" loading="eager">
           <figcaption>10 minutos por dia, com o seu material de estudo ou concurso</figcaption>
         </figure>
       </div>
