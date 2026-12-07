@@ -433,7 +433,7 @@
   /* ---------- Slot da VSL longa (18-20 min) — fica oculto até o vídeo existir ---------- */
   .vsl-slot{margin:22px 0 6px}
   .vsl-frame{position:relative;aspect-ratio:16/9;background:#0b1530;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .vsl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl-frame iframe,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
   .vsl-note{color:var(--ink-3);font-size:13px;margin-top:8px}
   /* ---------- Amostra gratuita do Dia 1 ---------- */
   .sample-card{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px}
@@ -459,14 +459,9 @@ fbq('track', 'PageView');
       <span class="badge">🧠 Para estudantes, concurseiros e profissionais</span>
       <h1>Estude hoje e <span class="hl">lembre amanhã</span> — em 21 dias, 10 minutos por dia</h1>
       <p class="sub">O <strong>Memória Blindada em 21 Dias</strong> é um plano simples de exercícios cognitivos e hábitos de estudo para você parar de ler e esquecer — e começar a fixar o que realmente importa para a prova, a faculdade ou o trabalho.</p>
-      <!-- ============ SLOT VSL LONGA (18-20 MIN) — EM PRODUÇÃO ============
-           A VSL longa ainda NÃO existe e NÃO há vídeo aqui. Quando o vídeo estiver pronto:
-           1. Suba no YouTube (não listado) ou no player da Hotmart;
-           2. Cole o <iframe> do vídeo dentro de .vsl-frame abaixo;
-           3. Remova o atributo hidden da <section id="vsl">.
-           NÃO publicar esta LP com vídeo falso nem com este bloco visível sem vídeo. -->
-      <section class="vsl-slot" id="vsl" data-vsl="em-producao" hidden>
-        <div class="vsl-frame"><!-- COLAR O EMBED DA VSL LONGA (18-20 MIN) AQUI --></div>
+      <!-- ============ VSL LONGA (16 min 08 s) — vídeo real, hospedado junto com a LP ============ -->
+      <section class="vsl-slot" id="vsl" data-vsl="publicada">
+        <div class="vsl-frame"><video controls preload="metadata" poster="assets/capa-memoria-blindada.webp" src="assets/memoria-blindada-vsl-longa.mp4" playsinline></video></div>
         <p class="vsl-note">Assista: o plano completo em vídeo — a cena do branco na prova, a demonstração do Dia 1 e a oferta.</p>
       </section>
       <ul class="hero-points">
