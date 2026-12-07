@@ -915,5 +915,105 @@ fbq('track', 'PageView');
   stickyUpdate();
 })();
 </script>
+
+    <!-- Rastreamento de funil (Meta Pixel) — eventos de comportamento, sem dados pessoais -->
+    <script>
+      (function () {
+        "use strict";
+        var CONTENT_NAME = "Memória Blindada em 21 Dias";
+        var VALUE = 47.00;
+        function track(name, params, standard) {
+          if (typeof window.fbq !== "function") return;
+          var p = { content_name: CONTENT_NAME };
+          if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+          try { window.fbq(standard ? "track" : "trackCustom", name, p); } catch (e) {}
+        }
+        track("ViewContent", { value: VALUE, currency: "BRL", content_type: "product" }, true);
+        var maxScroll = 0, lastSection = "hero", fired = {};
+        function once(key) { if (fired[key]) return false; fired[key] = true; return true; }
+        var scrollTicking = false;
+        function onScroll() {
+          if (scrollTicking) return; scrollTicking = true;
+          var run = function () {
+            scrollTicking = false;
+            var doc = document.documentElement;
+            var total = doc.scrollHeight - window.innerHeight;
+            var pct = total > 0 ? Math.round((window.scrollY / total) * 100) : 100;
+            if (pct > maxScroll) maxScroll = pct;
+            [{pct:25,event:"ScrollDepth25"},{pct:50,event:"ScrollDepth50"},{pct:75,event:"ScrollDepth75"},{pct:100,event:"ScrollDepth100"}].forEach(function (t) {
+              if (maxScroll < t.pct || fired["scroll"+t.pct]) return;
+              fired["scroll"+t.pct] = true;
+              track(t.event, { scroll_percent: t.pct });
+            });
+          };
+          if (window.requestAnimationFrame) window.requestAnimationFrame(run); else run();
+        }
+        window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+        function closestSection(el) { return el ? (el.closest("section") || el.closest("header") || el) : null; }
+        var sections = [
+          { name: "hero", el: document.querySelector("header.hero") },
+          { name: "vsl", el: document.getElementById("vsl") },
+          { name: "por-dentro", el: document.getElementById("dentro") },
+          { name: "oferta", el: document.getElementById("preco") },
+          { name: "garantia", el: closestSection(document.querySelector(".guarantee")) },
+          { name: "faq", el: closestSection(document.querySelector(".faq")) },
+          { name: "final", el: document.querySelector(".section.final") }
+        ].filter(function (s) { return !!s.el; });
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var name = entry.target.getAttribute("data-track-section");
+              if (!name) return;
+              lastSection = name;
+              if (once("section:" + name)) track("SectionView", { section_name: name });
+            });
+          }, { threshold: 0.2 });
+          sections.forEach(function (s) { s.el.setAttribute("data-track-section", s.name); io.observe(s.el); });
+        }
+        var video = document.querySelector("#vsl video") || document.querySelector("video");
+        if (video) {
+          video.addEventListener("play", function () { if (once("vslplay")) track("VSLPlay", {}); });
+          video.addEventListener("timeupdate", function () {
+            if (!video.duration) return;
+            var wp = Math.round((video.currentTime / video.duration) * 100);
+            [25,50,75,95].forEach(function (q) {
+              if (wp >= q && once("vslwatch"+q)) track("VSLWatch"+q, { watch_percent: q });
+            });
+          });
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".faq details"), function (det) {
+          det.addEventListener("toggle", function () {
+            if (!det.open) return;
+            var summary = det.querySelector("summary");
+            var question = summary ? summary.textContent.replace(/\s+/g, " ").trim() : "";
+            if (!once("faq:" + question)) return;
+            track("FAQOpened", { question: question });
+          });
+        });
+        function ctaLocation(btn) {
+          if (btn.closest("header.hero")) return "hero";
+          if (btn.closest("#preco")) return "oferta";
+          if (btn.closest(".section.final")) return "final";
+          return "meio";
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".cta"), function (btn) {
+          btn.addEventListener("click", function () {
+            track("CTAClick", { button_location: ctaLocation(btn), button_text: btn.textContent.replace(/\s+/g, " ").trim() });
+          });
+        });
+        setTimeout(function () { track("TimeOnPage30s", { seconds: 30 }); }, 30000);
+        setTimeout(function () { track("TimeOnPage60s", { seconds: 60 }); }, 60000);
+        document.addEventListener("mouseout", function (e) {
+          if (e.relatedTarget || e.clientY > 8) return;
+          if (!once("exit")) return;
+          track("ExitIntent", { last_section: lastSection, max_scroll: maxScroll });
+        });
+        window.addEventListener("pagehide", function () {
+          if (!once("pagehide")) return;
+          track("PageHide", { last_section: lastSection, max_scroll: maxScroll });
+        });
+      })();
+    </script>
 </body>
 </html>
