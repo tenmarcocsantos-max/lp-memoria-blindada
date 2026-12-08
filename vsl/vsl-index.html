@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memória Blindada em 21 Dias — Assista ao vídeo</title>
+<meta name="description" content="Assista ao vídeo e descubra como fortalecer a memória, o foco e a concentração em apenas 21 dias, com 10 minutos por dia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0b0f1e;color:#fff;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px}
+  .wrap{width:100%;max-width:860px;text-align:center}
+  .eyebrow{color:#ffc107;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-bottom:12px}
+  h1{font-size:clamp(24px,4.5vw,38px);font-weight:900;line-height:1.15;margin-bottom:8px}
+  h1 span{color:#ffc107}
+  .sub{color:#b9c0d4;font-size:clamp(15px,2.5vw,18px);line-height:1.5;margin-bottom:22px}
+  .vsl-frame{position:relative;aspect-ratio:16/9;background:#0b1530;border:1px solid #26304d;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cta{display:inline-block;margin-top:26px;background:#ffc107;color:#141414;font-weight:900;font-size:clamp(17px,3vw,21px);text-decoration:none;padding:18px 34px;border-radius:12px;box-shadow:0 8px 24px rgba(255,193,7,.35)}
+  .cta:hover{filter:brightness(1.06)}
+  .cta-note{margin-top:12px;color:#b9c0d4;font-size:14px}
+  .guarantee{margin-top:26px;border:1px solid #26304d;border-radius:12px;padding:16px 18px;color:#dfe4f0;font-size:15px;line-height:1.55;background:#101830}
+  .guarantee strong{color:#ffc107}
+  .secure{margin-top:14px;color:#8b93a8;font-size:13px}
+</style>
+<!-- Meta Pixel — Memória Blindada em 21 Dias (pixel único dos 5 produtos, ID 2202247643705698) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2202247643705698');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2202247643705698&ev=PageView&noscript=1" /></noscript>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Assista até o final — 16 minutos</div>
+    <h1>Estude hoje e <span>lembre amanhã</span></h1>
+    <p class="sub">O método simples, em 10 minutos por dia, para fortalecer a memória, o foco e a concentração em 21 dias.</p>
+    <div class="vsl-frame">
+      <video controls autoplay muted preload="auto" poster="../assets/thumb-vsl-memoria.png" src="../assets/memoria-blindada-vsl-longa.mp4" playsinline></video>
+    </div>
+    <a class="cta" href="https://pay.hotmart.com/N108817084Y" onclick="if(window.fbq)fbq('track','InitiateCheckout')">QUERO COMEÇAR POR R$ 47</a>
+    <p class="cta-note">R$ 47 no total — cerca de R$ 2,24 por dia de treino · Pagamento único via Hotmart</p>
+    <div class="guarantee"><strong>Garantia de 7 dias:</strong> Você tem 7 dias para pedir seu dinheiro de volta, sem perguntas, reembolso integral.</div>
+    <p class="secure">🔒 Compra protegida pela Hotmart · 7 dias de garantia</p>
+  </div>
+
+<!-- Rastreamento de funil (Meta Pixel) — página VSL -->
+<script>
+  (function () {
+    "use strict";
+    var CONTENT_NAME = "Memória Blindada em 21 Dias";
+    function track(name, params, standard) {
+      if (typeof window.fbq !== "function") return;
+      var p = { content_name: CONTENT_NAME };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+      try { window.fbq(standard ? "track" : "trackCustom", name, p); } catch (e) {}
+    }
+    track("ViewContent", { value: 47.00, currency: "BRL", content_type: "product" }, true);
+    var fired = {}, maxWatch = 0;
+    function once(key) { if (fired[key]) return false; fired[key] = true; return true; }
+    var video = document.querySelector("video");
+    if (video) {
+      video.addEventListener("play", function () { if (once("vslplay")) track("VSLPlay", { page: "vsl" }); });
+      video.addEventListener("timeupdate", function () {
+        if (!video.duration) return;
+        var wp = Math.round((video.currentTime / video.duration) * 100);
+        if (wp > maxWatch) maxWatch = wp;
+        [25,50,75,95].forEach(function (q) {
+          if (wp >= q && once("vslwatch"+q)) track("VSLWatch"+q, { watch_percent: q, page: "vsl" });
+        });
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".cta"), function (btn) {
+      btn.addEventListener("click", function () { track("CTAClick", { button_location: "vsl", button_text: btn.textContent.replace(/\s+/g, " ").trim() }); });
+    });
+    setTimeout(function () { track("TimeOnPage30s", { seconds: 30 }); }, 30000);
+    setTimeout(function () { track("TimeOnPage60s", { seconds: 60 }); }, 60000);
+    window.addEventListener("pagehide", function () {
+      if (!once("pagehide")) return;
+      track("PageHide", { page: "vsl", max_watch_percent: maxWatch });
+    });
+  })();
+</script>
+
+<script>
+(function(){
+  var v = document.querySelector('video');
+  if(!v) return;
+  v.muted = true;
+  var p = v.play(); if(p && p.catch) p.catch(function(){});
+  var b = document.createElement('button');
+  b.textContent = '\uD83D\uDD0A Toque para ativar o som';
+  b.setAttribute('style','position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 20px;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer');
+  b.addEventListener('click', function(){ v.muted = false; v.volume = 1; try{ v.currentTime = 0; }catch(e){} v.play(); b.remove(); });
+  v.addEventListener('volumechange', function(){ if(!v.muted) b.remove(); });
+  document.body.appendChild(b);
+  setTimeout(function(){ if(document.body.contains(b) && (v.paused || !v.muted)) b.remove(); }, 20000);
+})();
+</script>
+</body>
+</html>
