@@ -466,7 +466,7 @@ fbq('track', 'PageView');
       <p class="sub">O <strong>Memória Blindada em 21 Dias</strong> é um plano simples de exercícios cognitivos e hábitos de estudo para você parar de ler e esquecer — e começar a fixar o que realmente importa para a prova, a faculdade ou o trabalho.</p>
       <!-- ============ VSL LONGA (16 min 08 s) — vídeo real, hospedado junto com a LP ============ -->
       <section class="vsl-slot" id="vsl" data-vsl="publicada">
-        <div class="vsl-frame"><video controls preload="metadata" poster="assets/thumb-vsl-memoria.png" src="assets/memoria-blindada-vsl-longa.mp4" playsinline></video></div>
+        <div class="vsl-frame"><video controls autoplay muted preload="auto" poster="assets/thumb-vsl-memoria.png" src="assets/memoria-blindada-vsl-longa.mp4" playsinline></video></div>
         <p class="vsl-note">Assista: o plano completo em vídeo — a cena do branco na prova, a demonstração do Dia 1 e a oferta.</p>
       </section>
       <ul class="hero-points">
@@ -1020,5 +1020,21 @@ fbq('track', 'PageView');
         });
       })();
     </script>
+
+<script>
+(function(){
+  var v = document.querySelector('video');
+  if(!v) return;
+  v.muted = true;
+  var p = v.play(); if(p && p.catch) p.catch(function(){});
+  var b = document.createElement('button');
+  b.textContent = '\uD83D\uDD0A Toque para ativar o som';
+  b.setAttribute('style','position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;border:2px solid #fff;border-radius:999px;padding:12px 20px;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer');
+  b.addEventListener('click', function(){ v.muted = false; v.volume = 1; try{ v.currentTime = 0; }catch(e){} v.play(); b.remove(); });
+  v.addEventListener('volumechange', function(){ if(!v.muted) b.remove(); });
+  document.body.appendChild(b);
+  setTimeout(function(){ if(document.body.contains(b) && (v.paused || !v.muted)) b.remove(); }, 20000);
+})();
+</script>
 </body>
 </html>
